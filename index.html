@@ -1,0 +1,27 @@
+<!doctype html>
+<title>Browser Variables</title>
+<style>
+    * {
+        outline: none;
+        user-select: none;
+    }
+    body, ::selection {
+        background-color: black;
+        color: lightgray;
+    }
+</style>
+
+<div id="varsEl">Loading...</div>
+
+<script>
+    onload = function () {
+        varsEl.innerText = ""
+        addContent("window.navigator", navigator, ["userAgent", "platform", "oscpu", "appCodeName", "appName", "appVersion", "buildID", "product", "productSub", "vendor", "vendorSub"])
+    }
+
+    function addContent (objectName, object, names) {
+        varsEl.innerText += `${objectName}\n`
+        for (let name of names) varsEl.innerText += `.${name} = ${object[name]}\n`
+        varsEl.innerText += `\n`
+    }
+</script>
